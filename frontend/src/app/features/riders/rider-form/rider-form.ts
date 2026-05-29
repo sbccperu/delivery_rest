@@ -31,16 +31,20 @@ export class RiderFormComponent implements OnInit {
       vehicleBrand: [''],
       vehicleModel: [''],
       vehicleColor: [''],
-      vehicleType: ['MOTO', Validators.required]
+      vehicleType: ['MOTO', Validators.required],
+      password: ['']
     });
   }
 
   ngOnInit(): void {
     if (this.rider) {
       this.riderForm.patchValue(this.rider);
+      this.riderForm.get('password')?.setValidators([Validators.minLength(4)]);
     } else {
-      this.riderForm.addControl('password', this.fb.control('', [Validators.required, Validators.minLength(4)]));
+      this.riderForm.get('password')?.setValidators([Validators.required, Validators.minLength(4)]);
     }
+    this.riderForm.get('password')?.updateValueAndValidity();
+
     if (this.isViewMode) {
       this.riderForm.disable();
     }
@@ -51,9 +55,12 @@ export class RiderFormComponent implements OnInit {
 
     this.isSubmitting = true;
     this.errorMessage = '';
-    const formValue = this.riderForm.value;
+    const formValue = { ...this.riderForm.value };
 
     if (this.rider && this.rider.id) {
+      if (!formValue.password) {
+        delete formValue.password;
+      }
       this.riderService.updateRider(this.rider.id, formValue).subscribe({
         next: () => {
           this.isSubmitting = false;
