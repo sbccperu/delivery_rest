@@ -62,11 +62,15 @@ export class RiderListComponent implements OnInit, OnDestroy {
         } else {
           this.riders = [];
           this.filteredRiders = [];
+          this.applyFilter();
         }
         this.isLoading = false;
       },
       error: (err) => {
         console.error('Error loading riders', err);
+        this.riders = [];
+        this.filteredRiders = [];
+        this.applyFilter();
         this.isLoading = false;
       }
     });
