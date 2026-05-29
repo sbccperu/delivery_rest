@@ -136,6 +136,15 @@
             </ul>
           </div>
         </div>
+
+        <!-- Connection Info Button -->
+        <button (click)="openApiInfoModal()" class="h-10 px-3 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center text-gray-500 hover:text-[#2563eb] transition-colors shadow-sm gap-2 shrink-0">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          <span class="text-[12px] font-bold">API & Tenant</span>
+        </button>
         
         <div class="relative">
           <div class="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 font-bold text-sm border border-blue-100">
@@ -152,6 +161,84 @@
         <app-rider-list></app-rider-list>
       </div>
     </main>
+
+    <!-- API Info Modal -->
+    <div *ngIf="isApiInfoModalOpen" class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+      <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" (click)="closeApiInfoModal()"></div>
+
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+        <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+          <div class="bg-white px-6 pt-6 pb-4 sm:pb-6">
+            <div class="flex items-start justify-between border-b border-gray-100 pb-4 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 leading-none">Información de Conexión</h3>
+                  <p class="text-xs text-gray-500 mt-1">Detalles técnicos del Tenant y API de QA</p>
+                </div>
+              </div>
+              <button (click)="closeApiInfoModal()" class="text-gray-400 hover:text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Active Tenant Info Card -->
+              <div class="bg-blue-50/50 border border-blue-100/60 rounded-xl p-4">
+                <h4 class="text-[12px] font-bold text-[#1e3a8a] uppercase tracking-wider mb-2.5">Tenant Activo</h4>
+                <div class="space-y-2">
+                  <div class="flex justify-between items-center text-[13px]">
+                    <span class="text-gray-500 font-medium">Nombre:</span>
+                    <span class="font-bold text-gray-900">{{ selectedTenantName }}</span>
+                  </div>
+                  <div class="flex justify-between items-center text-[13px]">
+                    <span class="text-gray-500 font-medium">Código (X-Tenant-Code):</span>
+                    <span class="font-mono bg-blue-100/80 text-[#2563eb] px-2 py-0.5 rounded font-bold">{{ selectedTenant }}</span>
+                  </div>
+                  <div class="flex justify-between items-center text-[13px]">
+                    <span class="text-gray-500 font-medium">Acceso API:</span>
+                    <span *ngIf="selectedTenant === 'LENIADOR'" class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2 py-0.5 rounded text-[11px] font-bold border border-green-200">
+                      <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span> Autorizado
+                    </span>
+                    <span *ngIf="selectedTenant !== 'LENIADOR'" class="inline-flex items-center gap-1 bg-red-50 text-red-700 px-2 py-0.5 rounded text-[11px] font-bold border border-red-200">
+                      <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span> 403 No Autorizado
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- API Details Card -->
+              <div class="bg-gray-50 border border-gray-100 rounded-xl p-4">
+                <h4 class="text-[12px] font-bold text-gray-500 uppercase tracking-wider mb-2.5">Configuración de API</h4>
+                <div class="space-y-3">
+                  <div>
+                    <span class="text-[11px] text-gray-400 font-bold block mb-1">API BFF LOCAL</span>
+                    <span class="font-mono text-[12px] text-gray-700 bg-white border border-gray-100 px-2.5 py-1 rounded block overflow-x-auto whitespace-nowrap">{{ apiBffUrl }}</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] text-gray-400 font-bold block mb-1">API EXTERNA (QA)</span>
+                    <span class="font-mono text-[12px] text-gray-700 bg-white border border-gray-100 px-2.5 py-1 rounded block overflow-x-auto whitespace-nowrap">{{ apiExternalUrl }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-50 px-6 py-4 sm:flex sm:flex-row-reverse border-t border-gray-100">
+            <button type="button" (click)="closeApiInfoModal()" class="w-full inline-flex justify-center rounded-xl border border-gray-300 shadow-sm px-5 py-2.5 bg-white text-sm font-bold text-gray-700 hover:bg-gray-50 focus:outline-none sm:w-auto transition-colors">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
     
   </div>
 </div>

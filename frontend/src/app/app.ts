@@ -26,8 +26,21 @@ export class App implements OnInit {
 
   selectedTenant = 'LENIADOR';
   isTenantDropdownOpen = false;
+  
+  // API Info Modal state
+  isApiInfoModalOpen = false;
+  apiBffUrl = 'http://localhost:3000/api';
+  apiExternalUrl = 'https://api-motorizado-qa.sbccperu.com/api/v1';
 
   constructor(private riderService: RiderService) {}
+
+  openApiInfoModal() {
+    this.isApiInfoModalOpen = true;
+  }
+
+  closeApiInfoModal() {
+    this.isApiInfoModalOpen = false;
+  }
 
   ngOnInit() {
     this.riderService.setTenant(this.selectedTenant);
