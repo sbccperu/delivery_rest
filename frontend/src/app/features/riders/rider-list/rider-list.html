@@ -1,0 +1,222 @@
+<div>
+  <!-- Header Title & Search Actions -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+    <div>
+      <h2 class="text-[32px] font-extrabold text-[#111827] leading-none tracking-tight">Motorizados</h2>
+      <p class="mt-2 text-[14px] text-gray-500 font-medium">Gestiona tu flota de repartidores en tiempo real</p>
+    </div>
+    
+    <div class="mt-6 md:mt-0 flex gap-3 h-11">
+      <div class="relative w-72">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+          <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input type="text" [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" class="h-full w-full pl-10 pr-4 text-[13px] border border-gray-200 rounded-lg focus:ring-[#1d4ed8] focus:border-[#1d4ed8] outline-none transition-shadow hover:border-gray-300" placeholder="Buscar por DNI, placa o nombre...">
+      </div>
+      <button (click)="onSearch()" class="h-full px-6 bg-[#1d4ed8] rounded-lg text-[13px] font-bold text-white shadow-sm hover:bg-blue-800 transition-colors">
+        Buscar
+      </button>
+      <button (click)="openNewRiderForm()" class="h-full px-5 bg-[#f97316] hover:bg-orange-600 rounded-lg text-[13px] font-bold text-white shadow-sm transition-colors flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+        Nuevo motorizado
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
+    <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex items-center gap-5">
+      <div class="h-14 w-14 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold text-gray-500 mb-1">Total Motorizados</p>
+        <p class="text-[32px] font-bold text-[#1e3a8a] leading-none mb-1">{{ stats.total }}</p>
+        <p class="text-[11px] text-gray-400 font-semibold">Repartidores registrados</p>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex items-center gap-5">
+      <div class="h-14 w-14 rounded-2xl bg-green-50 text-green-500 flex items-center justify-center shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold text-gray-500 mb-1">Activos</p>
+        <p class="text-[32px] font-bold text-[#1e3a8a] leading-none mb-1">{{ stats.active }}</p>
+        <p class="text-[11px] text-gray-400 font-semibold">{{ stats.activePercent }}% del total</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex items-center gap-5">
+      <div class="h-14 w-14 rounded-2xl bg-orange-50 text-[#f97316] flex items-center justify-center shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold text-gray-500 mb-1">Inactivos</p>
+        <p class="text-[32px] font-bold text-[#1e3a8a] leading-none mb-1">{{ stats.inactive }}</p>
+        <p class="text-[11px] text-gray-400 font-semibold">{{ stats.inactivePercent }}% del total</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex items-center gap-5">
+      <div class="h-14 w-14 rounded-2xl bg-blue-50 text-blue-500 flex items-center justify-center shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-[12px] font-bold text-gray-500 mb-1">Vehículos asignados</p>
+        <p class="text-[32px] font-bold text-[#1e3a8a] leading-none mb-1">{{ stats.withVehicle }}</p>
+        <p class="text-[11px] text-gray-400 font-semibold">{{ stats.withVehiclePercent }}% del total</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="p-12 text-center bg-white rounded-2xl border border-gray-200">
+    <svg class="animate-spin -ml-1 mr-3 h-8 w-8 text-[#1d4ed8] mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+    <p class="mt-2 text-sm text-gray-500 font-medium">Cargando datos...</p>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!isLoading" class="bg-white rounded-[20px] border border-gray-200 overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-[#1d4ed8]">
+          <tr>
+            <th scope="col" class="px-6 py-4 text-left text-[12px] font-bold text-white uppercase tracking-wide rounded-tl-lg">REPARTIDOR</th>
+            <th scope="col" class="px-6 py-4 text-left text-[12px] font-bold text-white uppercase tracking-wide">CONTACTO / DOC</th>
+            <th scope="col" class="px-6 py-4 text-left text-[12px] font-bold text-white uppercase tracking-wide">VEHÍCULO</th>
+            <th scope="col" class="px-6 py-4 text-center text-[12px] font-bold text-white uppercase tracking-wide">ESTADO</th>
+            <th scope="col" class="px-6 py-4 text-center text-[12px] font-bold text-white uppercase tracking-wide rounded-tr-lg">ACCIONES</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr *ngFor="let rider of filteredRiders" class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="flex items-center gap-4">
+                <!-- Avatar with initials -->
+                <div [ngClass]="rider.fullName.startsWith('R') ? 'bg-[#f97316]' : 'bg-[#1d4ed8]'" 
+                     class="h-10 w-10 rounded-full flex items-center justify-center text-white font-bold text-lg shrink-0">
+                  {{ rider.fullName.charAt(0).toUpperCase() }}
+                </div>
+                <div>
+                  <div class="text-[14px] font-bold text-gray-900">{{ rider.fullName }}</div>
+                  <div class="text-[12px] text-gray-500 font-semibold mt-0.5">ID: {{ rider.id }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-[14px] font-bold text-gray-900">{{ rider.phone }}</div>
+              <div class="text-[12px] text-gray-500 font-semibold mt-0.5">DNI: {{ rider.documentNumber }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="flex items-center gap-2 mb-1">
+                <svg class="w-4 h-4 text-[#1e3a8a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+                <span class="text-[#3b82f6] text-[12px] font-bold">{{ rider.vehiclePlate }}</span>
+              </div>
+              <div class="text-[12px] text-gray-500 font-semibold uppercase">{{ rider.vehicleType || 'MOTO' }} {{ rider.vehicleBrand }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-center">
+              <div class="flex justify-center">
+                <span *ngIf="rider.isActive" class="inline-flex items-center gap-1.5 bg-white text-gray-700 px-3 py-1 text-[13px] font-bold rounded-full border border-green-200">
+                  <span class="h-2 w-2 rounded-full bg-green-500"></span>
+                  Activo
+                </span>
+                <span *ngIf="!rider.isActive" class="inline-flex items-center gap-1.5 bg-white text-gray-700 px-3 py-1 text-[13px] font-bold rounded-full border border-gray-300">
+                  <span class="h-2 w-2 rounded-full bg-gray-400"></span>
+                  Inactivo
+                </span>
+              </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="flex items-center justify-center gap-2 relative">
+                <button (click)="openViewRiderForm(rider)" class="h-8 w-8 rounded-md border border-blue-100 text-[#1d4ed8] hover:bg-blue-50 flex items-center justify-center transition-colors shadow-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button (click)="openEditRiderForm(rider)" class="h-8 w-8 rounded-md border border-blue-100 text-[#1d4ed8] hover:bg-blue-50 flex items-center justify-center transition-colors shadow-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                  </svg>
+                </button>
+                <div class="relative">
+                  <button (click)="toggleDropdown(rider.id!, $event)" class="h-8 w-8 rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50 flex items-center justify-center transition-colors shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                    </svg>
+                  </button>
+                  
+                  <!-- Action Dropdown -->
+                  <div *ngIf="activeDropdownId === rider.id" class="absolute right-0 mt-1 w-36 bg-white border border-gray-200 rounded-md shadow-lg overflow-hidden z-50">
+                    <ul class="py-1">
+                      <li (click)="toggleStatus(rider)" class="px-4 py-2 text-[12px] font-medium text-gray-700 hover:bg-gray-100 cursor-pointer flex items-center gap-2">
+                        <span [ngClass]="rider.isActive ? 'text-orange-500' : 'text-green-500'">
+                          <svg *ngIf="rider.isActive" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" /></svg>
+                          <svg *ngIf="!rider.isActive" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </span>
+                        {{ rider.isActive ? 'Desactivar' : 'Activar' }}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div *ngIf="filteredRiders.length === 0" class="p-12 text-center text-gray-500">
+        <h3 class="mt-2 text-sm font-bold text-gray-900">No hay motorizados</h3>
+        <p class="mt-1 text-sm text-gray-500 font-medium">No se encontraron resultados para el Tenant actual.</p>
+      </div>
+    </div>
+
+    <!-- Pagination Footer -->
+    <div class="px-6 py-4 border-t border-gray-100 bg-white flex items-center justify-between rounded-b-[20px]">
+      <p class="text-[13px] text-gray-500 font-medium">Mostrando 1 a {{ filteredRiders.length }} de {{ filteredRiders.length }} resultados</p>
+      
+      <div class="flex items-center gap-4">
+        <div class="flex items-center">
+          <button class="h-8 w-8 rounded-l-md border border-gray-200 flex items-center justify-center text-gray-400 hover:bg-gray-50 bg-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button class="h-8 w-8 border-y border-x-0 border-blue-600 bg-[#1d4ed8] text-white text-[13px] font-bold flex items-center justify-center">1</button>
+          <button class="h-8 w-8 rounded-r-md border border-gray-200 flex items-center justify-center text-gray-400 hover:bg-gray-50 bg-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        
+        <select class="h-8 border border-gray-200 rounded-md text-[13px] font-medium text-gray-600 focus:ring-0 outline-none px-2 pr-6 bg-white">
+          <option>10 por página</option>
+          <option>20 por página</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-rider-form 
+  *ngIf="showForm" 
+  [rider]="selectedRider" 
+  [isViewMode]="isViewMode"
+  (closeForm)="closeForm()" 
+  (saveSuccess)="onFormSaved()">
+</app-rider-form>

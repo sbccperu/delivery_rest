@@ -1,0 +1,110 @@
+<div class="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" (click)="onCancel()"></div>
+
+    <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+    <div class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+      <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+        <div class="sm:flex sm:items-start">
+          <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+            <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+            <h3 class="text-xl font-bold text-gray-900" id="modal-title">
+              {{ isViewMode ? 'Detalles del Motorizado' : (rider ? 'Editar Motorizado' : 'Nuevo Motorizado') }}
+            </h3>
+            <div class="mt-4">
+              <form [formGroup]="riderForm" (ngSubmit)="onSubmit()">
+                
+                <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+                  <!-- Datos Personales -->
+                  <div class="sm:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                    <div class="mt-1">
+                      <input type="text" formControlName="fullName" class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Teléfono</label>
+                    <div class="mt-1">
+                      <input type="text" formControlName="phone" class="shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                    </div>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <div class="w-1/3">
+                      <label class="block text-sm font-medium text-gray-700">Tipo Doc.</label>
+                      <select formControlName="documentType" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md border">
+                        <option value="DNI">DNI</option>
+                        <option value="CE">CE</option>
+                      </select>
+                    </div>
+                    <div class="w-2/3">
+                      <label class="block text-sm font-medium text-gray-700">Nro Documento</label>
+                      <input type="text" formControlName="documentNumber" class="mt-1 shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                    </div>
+                  </div>
+
+                  <!-- Separador -->
+                  <div class="sm:col-span-2 border-t border-gray-200 pt-4 mt-2">
+                    <h4 class="text-sm font-medium text-gray-900">Datos del Vehículo</h4>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Placa</label>
+                    <input type="text" formControlName="vehiclePlate" class="mt-1 shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipo de Vehículo</label>
+                    <select formControlName="vehicleType" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md border">
+                      <option value="MOTO">Moto</option>
+                      <option value="BICICLETA">Bicicleta</option>
+                      <option value="AUTO">Auto</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Marca <span class="text-gray-400 text-xs">(Opcional)</span></label>
+                    <input type="text" formControlName="vehicleBrand" class="mt-1 shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700">Modelo <span class="text-gray-400 text-xs">(Opcional)</span></label>
+                    <input type="text" formControlName="vehicleModel" class="mt-1 shadow-sm focus:ring-primary focus:border-primary block w-full sm:text-sm border-gray-300 rounded-md p-2 border">
+                  </div>
+                </div>
+
+                <!-- Error Alert -->
+                <div *ngIf="errorMessage" class="mt-4 bg-red-50 border-l-4 border-red-400 p-4">
+                  <div class="flex">
+                    <div class="flex-shrink-0">
+                      <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div class="ml-3">
+                      <p class="text-sm text-red-700">{{ errorMessage }}</p>
+                    </div>
+                  </div>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+        <button *ngIf="!isViewMode" type="button" (click)="onSubmit()" [disabled]="riderForm.invalid || isSubmitting" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-primary text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary sm:ml-3 sm:w-auto sm:text-sm disabled:opacity-50 transition-colors">
+          {{ isSubmitting ? 'Guardando...' : 'Guardar' }}
+        </button>
+        <button type="button" (click)="onCancel()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+          {{ isViewMode ? 'Cerrar' : 'Cancelar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
