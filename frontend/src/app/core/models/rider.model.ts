@@ -11,4 +11,6 @@ export interface Rider {
   vehicleColor?: string;
   vehicleType: string;
   isActive?: boolean;
+  password?: string;
 }
+

@@ -38,6 +38,8 @@ export class RiderFormComponent implements OnInit {
   ngOnInit(): void {
     if (this.rider) {
       this.riderForm.patchValue(this.rider);
+    } else {
+      this.riderForm.addControl('password', this.fb.control('', [Validators.required, Validators.minLength(4)]));
     }
     if (this.isViewMode) {
       this.riderForm.disable();

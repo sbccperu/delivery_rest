@@ -101,14 +101,26 @@ exports.getByPlate = async (req, res) => {
 
 exports.updateRiderStatus = async (req, res) => {
   try {
-    const isActive = req.query.isActive;
-    const response = await apiClient.patch(`/riders/${req.params.id}/status?isActive=${isActive}`, null, {
-      headers: getTenantHeader(req)
-    });
+    const isActive = req.query.isActive === 'true';
+    const headers = getTenantHeader(req);
+    
+    // 1. Fetch current rider
+    const getResponse = await apiClient.get(`/riders/${req.params.id}`, { headers });
+    if (!getResponse.data || !getResponse.data.success || !getResponse.data.data) {
+      return res.status(404).json({ success: false, message: 'Motorizado no encontrado' });
+    }
+    
+    const rider = getResponse.data.data;
+    
+    // 2. Toggle status
+    rider.isActive = isActive;
+    
+    // 3. Save via PUT
+    const response = await apiClient.put(`/riders/${req.params.id}`, rider, { headers });
     
     // Emit real-time event
     if (response.data && response.data.success) {
-      req.io.emit('rider_status_changed', { id: req.params.id, isActive: isActive === 'true' });
+      req.io.emit('rider_status_changed', { id: req.params.id, isActive });
     }
     
     res.status(response.status).json(response.data);
