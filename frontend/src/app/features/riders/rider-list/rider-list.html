@@ -105,7 +105,9 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
-          <tr *ngFor="let rider of filteredRiders" class="hover:bg-gray-50 transition-colors">
+          <tr *ngFor="let rider of filteredRiders" 
+              [ngClass]="!rider.isActive ? 'bg-gray-50 opacity-60' : 'hover:bg-gray-50 bg-white'"
+              class="transition-colors">
             <td class="px-6 py-4 whitespace-nowrap">
               <div class="flex items-center gap-4">
                 <!-- Avatar with initials -->
